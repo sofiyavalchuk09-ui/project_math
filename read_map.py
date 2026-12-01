@@ -23,12 +23,12 @@ def distance_km(a, b):
 
 def read_map(filename):
     with open(filename, "r", encoding="utf-8") as file:
-        reader = csv.reader(file)
+        reader = csv.reader(file) #читає не по рядках, а по стовпцях
         header = next(reader)
 
-        highway_index = header.index("highway")
+        highway_index = header.index("highway") #типи доріг
         name_index = header.index("name")
-        wkt_index = header.index("WKT")
+        wkt_index = header.index("WKT") #координати дороги (як в файлі), wkt - well known text
 
         graph = {}
 
@@ -53,7 +53,7 @@ def read_map(filename):
                     numbers = point.split(" ")
                     longitude = float(numbers[0])
                     latitude = float(numbers[1])
-                    vertices.append((longitude, latitude))
+                    vertices.append((longitude, latitude)) #список з кортежів довг шир
 
                 for i in range(len(vertices) - 1):
                     a = vertices[i]

@@ -1,4 +1,3 @@
-
 import csv
 import math
 
@@ -28,6 +27,7 @@ def read_map(filename):
         header = next(reader)
 
         highway_index = header.index("highway")
+        name_index = header.index("name")
         wkt_index = header.index("WKT")
 
         graph = {}
@@ -41,6 +41,7 @@ def read_map(filename):
         for row in reader:
             highway = row[highway_index]
             wkt = row[wkt_index]
+            street = row[name_index].strip() or "Без назви"
 
             if highway in allowed_highways and wkt.startswith("LINESTRING ("):
                 coordinates = wkt[len("LINESTRING ("):-1]
@@ -66,7 +67,7 @@ def read_map(filename):
 
                     distance = distance_km(a, b)
 
-                    graph[a][b] = distance
-                    graph[b][a] = distance
+                    graph[a][b] = {"distance": distance, "street": street}
+                    graph[b][a] = {"distance": distance, "street": street}
 
         return graph

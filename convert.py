@@ -23,7 +23,7 @@ edges[[
     "foot",
     "access",
     "WKT"
-]].to_csv("map1.csv", index=False)
+]].to_csv("map.csv", index=False)
 
 
 

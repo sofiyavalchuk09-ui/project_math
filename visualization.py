@@ -110,5 +110,3 @@ def visualize_route(
     plt.show()
     plt.close(fig)
 
-
-    visualize_route(graph, path, dist)

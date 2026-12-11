@@ -1,3 +1,7 @@
+Для запуску
+python -m pip install osmnx matplotlib pillow
+python main.py --source "24.019136,49.808158" --destination "24.033636,49.826548" --mode walk --visualize
+
 Найкоротший шлях між містами
 
 Мета проєкту — створити програму на Python, яка знаходить найкоротший маршрут між двома точками на реальній карті за допомогою даних OpenStreetMap.

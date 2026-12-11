@@ -111,25 +111,4 @@ def visualize_route(
     plt.close(fig)
 
 
-if __name__ == "__main__":
-    import doctest
-    import importlib.util
-    from dijkstra import dijkstra
-    from nearest import find_nearest
-
-    doctest.testmod()
-
-    spec = importlib.util.spec_from_file_location("read_map_mod", "read_map-2.py")
-    read_map_mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(read_map_mod)
-
-    graph = read_map_mod.read_map("map.csv")
-    print(f"Завантажено вершин: {len(graph)}")
-
-    start_node = find_nearest(graph, (24.0170, 49.8120))
-    end_node = find_nearest(graph, (24.0500, 49.8180))
-
-    path, dist = dijkstra(graph, start_node, end_node)
-    print(f"Довжина маршруту: {dist:.3f} км | Кількість вершин у шляху: {len(path)}")
-
     visualize_route(graph, path, dist)

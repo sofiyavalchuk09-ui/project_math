@@ -87,9 +87,6 @@ def main():
         filename = "map.csv"
     else:
         filename = "map1.csv"
-        if not os.path.exists(filename):
-            print("map1.csv не знайдено, використовую map.csv")
-            filename = "map.csv"
     if not os.path.exists(filename):
         print("Файл карти не знайдено:", filename)
         return
@@ -114,14 +111,14 @@ def main():
     # Перетворюємо список вершин у список пар: [(a, b), (b, c), ...]
     pairs = list(zip(path, path[1:]))
     print("Маршрут:")
-    for pair in pairs:
-        print(pair)
+    print(pairs)
     print("Загальна довжина:", round(distance, 3), "км")
     if args.visualize:
-        from visual_forgit import visualize_route
+        from visualization import visualize_route
 
         visualize_route(graph, path, distance)
 
 
 if __name__ == "__main__":
     main()
+

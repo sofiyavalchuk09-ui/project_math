@@ -28,8 +28,10 @@ def dijkstra(graph: dict, start: tuple, end: tuple) -> tuple[list, float]:
             path.reverse()
             return path, current_distance
 
+        # перевірка всіх сусідів поточної вершини
         for neighbor, edge in graph.get(vertex, {}).items():
             new_distance = current_distance + edge["distance"]
+            # при знаходжені коротшого шляху, запам'ятовуємо його
             if new_distance < distances.get(neighbor, float("inf")):
                 distances[neighbor] = new_distance
                 previous[neighbor] = vertex

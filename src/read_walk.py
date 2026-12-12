@@ -10,8 +10,8 @@ def read_walk(filename):
         highway_index = header.index("highway")
         name_index = header.index("name")
         wkt_index = header.index("WKT")
-        foot_index = header.index("foot")
-        access_index = header.index("access")
+        foot_index = header.index("foot") if "foot" in header else None
+        access_index = header.index("access") if "access" in header else None
 
         graph = {}
 
@@ -38,8 +38,8 @@ def read_walk(filename):
             wkt = row[wkt_index]
             street = row[name_index].strip() or "Без назви"
 
-            foot = row[foot_index].strip().lower()
-            access = row[access_index].strip().lower()
+            foot = row[foot_index].strip().lower() if foot_index is not None else ""
+            access = row[access_index].strip().lower() if access_index is not None else ""
 
             if foot in {"no", "private"}:
                 continue

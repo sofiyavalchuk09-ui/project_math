@@ -23,13 +23,32 @@ def parse_point(text):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--source", required=True)
-    parser.add_argument("--destination", required=True)
-    parser.add_argument("--mode", choices=["car", "walk"], default="car")
-    parser.add_argument("--path", help="Шлях до файлу карти")
-    parser.add_argument("--visualize", action="store_true")
+
+    parser = argparse.ArgumentParser(
+        description="Пошук найкоротшого маршруту на карті OpenStreetMap"
+    )
+    parser.add_argument(
+        "--source", required=True,
+        help="Початкові координати у форматі longitude,latitude"
+    )
+    parser.add_argument(
+        "--destination", required=True,
+        help="Кінцеві координати у форматі longitude,latitude"
+    )
+    parser.add_argument(
+        "--mode", choices=["car", "walk"], default="car",
+        help="Спосіб пересування: car (авто) або walk (пішки)"
+    )
+    parser.add_argument(
+        "--path",
+        help="Шлях до файлу карти у форматі CSV або OSM"
+    )
+    parser.add_argument(
+        "--visualize", action="store_true",
+        help="Створити візуалізацію маршруту"
+    )
     args = parser.parse_args()
+
 
     # Перетворюємо рядки "lon,lat" у кортежі з двох чисел
     source = parse_point(args.source)

@@ -84,6 +84,3 @@ def read_walk(filename):
 
         return graph
 
-
-if __name__ == "__main__":
-    graph = read_walk("map1.csv")

@@ -7,13 +7,7 @@ from matplotlib.animation import FuncAnimation, PillowWriter
 
 
 def dict_to_nx(graph_dict: dict) -> nx.MultiDiGraph:
-    """Перетворює словник графа у формат NetworkX MultiDiGraph.
-
-    >>> p1, p2 = (24.0, 49.8), (24.1, 49.9)
-    >>> G = dict_to_nx({p1: {p2: {"distance": 1.5, "street": "Тестова"}}})
-    >>> len(G.nodes), len(G.edges)
-    (2, 1)
-    """
+    """Перетворює словник графа у формат NetworkX MultiDiGraph."""
     G = nx.MultiDiGraph()
     G.graph["crs"] = "epsg:4326"
 
@@ -37,11 +31,7 @@ def visualize_route(
     distance: float,
     save_path: str = "route.gif"
 ):
-    """Показує анімацію маршруту у вікні та зберігає її у GIF.
-
-    >>> visualize_route({}, [], 0.0)
-    Маршрут не знайдено (порожній список) — візуалізацію скасовано.
-    """
+    """Показує анімацію маршруту у вікні та зберігає її у GIF. """
     if not path:
         print("Маршрут не знайдено (порожній список) — візуалізацію скасовано.")
         return

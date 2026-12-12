@@ -1,25 +1,5 @@
-
 import csv
-import math
-
-
-def distance_km(a, b):
-    lon1, lat1 = a
-    lon2, lat2 = b
-
-    lat1 = math.radians(lat1)
-    lat2 = math.radians(lat2)
-
-    d_lat = lat2 - lat1
-    d_lon = math.radians(lon2 - lon1)
-
-    h = (math.sin(d_lat / 2) ** 2
-         + math.cos(lat1) * math.cos(lat2)
-         * math.sin(d_lon / 2) ** 2)
-
-    c = 2 * math.asin(math.sqrt(min(1, max(0, h))))
-
-    return 6371 * c
+from src.utils import distance_km
 
 
 def read_walk(filename):
@@ -30,8 +10,8 @@ def read_walk(filename):
         highway_index = header.index("highway")
         name_index = header.index("name")
         wkt_index = header.index("WKT")
-        foot_index = header.index("foot")
-        access_index = header.index("access")
+        foot_index = header.index("foot") if "foot" in header else None
+        access_index = header.index("access") if "access" in header else None
 
         graph = {}
 
@@ -58,8 +38,8 @@ def read_walk(filename):
             wkt = row[wkt_index]
             street = row[name_index].strip() or "Без назви"
 
-            foot = row[foot_index].strip().lower()
-            access = row[access_index].strip().lower()
+            foot = row[foot_index].strip().lower() if foot_index is not None else ""
+            access = row[access_index].strip().lower() if access_index is not None else ""
 
             if foot in {"no", "private"}:
                 continue
@@ -104,6 +84,3 @@ def read_walk(filename):
 
         return graph
 
-
-if __name__ == "__main__":
-    graph = read_walk("map1.csv")

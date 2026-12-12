@@ -7,8 +7,7 @@ import os
 from src.read_map import read_map
 from src.read_walk import read_walk
 from src.nearest import find_nearest
-from dijkstra import dijkstra
-
+from src.dijkstra import dijkstra
 
 def parse_point(text):
     """Перетворює рядок "longitude,latitude" у кортеж (float, float)."""

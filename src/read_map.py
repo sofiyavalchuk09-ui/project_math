@@ -70,5 +70,4 @@ def read_map(filename):
 
 
 
-if __name__ == "__main__":
-    graph = read_map("map.csv")
+

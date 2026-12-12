@@ -4,8 +4,7 @@
 
 import argparse
 import os
-
-from read_map import read_map
+from src.read_map import read_map
 from read_walk import read_walk
 from nearest import find_nearest
 from dijkstra import dijkstra

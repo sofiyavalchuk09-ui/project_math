@@ -54,6 +54,22 @@ def main():
         return
 
 
+    # Перевіряємо формат карти
+    extension = os.path.splitext(filename)[1].lower()
+
+    if extension == ".osm":
+        from src.convert import convert_map
+
+        csv_file = os.path.splitext(filename)[0] + "_converted.csv"
+        convert_map(filename, csv_file)
+        filename = csv_file
+
+    elif extension != ".csv":
+        print("Підтримуються лише файли .osm та .csv")
+        return
+
+
+
     # Завантажуємо граф залежно від режиму
     if args.mode == "car":
         graph = read_map(filename)

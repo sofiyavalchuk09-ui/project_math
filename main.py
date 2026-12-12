@@ -42,16 +42,19 @@ def main():
         )
         return
 
+
     # Вибираємо файл з картою
-   if args.csv:
-       filename = args.csv
-   elif args.mode == "car":
-       filename = "data/map.csv"
-   else:
-       filename = "data/map1.csv"
+    if args.csv:
+        filename = args.csv
+    elif args.mode == "car":
+        filename = "data/map.csv"
+    else:
+        filename = "data/map1.csv"
+
     if not os.path.exists(filename):
         print("Файл карти не знайдено:", filename)
         return
+
 
     # Завантажуємо граф залежно від режиму
     if args.mode == "car":

@@ -6,7 +6,7 @@ import argparse
 import os
 from src.read_map import read_map
 from src.read_walk import read_walk
-from nearest import find_nearest
+from src.nearest import find_nearest
 from dijkstra import dijkstra
 
 

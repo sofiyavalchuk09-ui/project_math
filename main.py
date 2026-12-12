@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--destination", required=True)
     parser.add_argument("--mode", choices=["car", "walk"], default="car")
-    parser.add_argument("--csv")
+    parser.add_argument("--path", help="Шлях до файлу карти")
     parser.add_argument("--visualize", action="store_true")
     args = parser.parse_args()
 
@@ -42,8 +42,8 @@ def main():
 
 
     # Вибираємо файл з картою
-    if args.csv:
-        filename = args.csv
+    if args.path:
+        filename = args.path
     elif args.mode == "car":
         filename = "data/map.csv"
     else:

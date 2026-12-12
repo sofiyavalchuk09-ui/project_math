@@ -77,7 +77,7 @@ def main():
     print(pairs)
     print("Загальна довжина:", round(distance, 3), "км")
     if args.visualize:
-        from visualization import visualize_route
+        from src.visualization import visualize_route
 
         visualize_route(graph, path, distance)
 

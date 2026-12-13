@@ -7,6 +7,7 @@ def read_map(filename):
         reader = csv.reader(file)
         header = next(reader)
 
+        #знаходимо індекси стовпців
         highway_index = header.index("highway")
         name_index = header.index("name")
         wkt_index = header.index("WKT")
@@ -15,7 +16,7 @@ def read_map(filename):
 
         graph = {}
 
-
+        #тут лише дороги по яких можна їздити автомобілем
         allowed_highways = {
             "motorway", "trunk", "primary", "secondary",
             "tertiary", "residential", "living_street",
@@ -26,17 +27,18 @@ def read_map(filename):
 
 
         for row in reader:
-            highway = row[highway_index]
-            wkt = row[wkt_index]
-            street = row[name_index].strip() or "Без назви"
-            oneway = row[oneway_index].strip().lower()
+            highway = row[highway_index]                            #тип дороги
+            wkt = row[wkt_index]                                    #кординати ділянки дороги
+            street = row[name_index].strip() or "Без назви"         #назва вулиці
+            oneway = row[oneway_index].strip().lower()              #чи є односторонній рух
 
-            if highway in allowed_highways and wkt.startswith("LINESTRING ("):
-                coordinates = wkt[len("LINESTRING ("):-1]
-                points = coordinates.split(", ")
+            if highway in allowed_highways and wkt.startswith("LINESTRING ("):   #перевіряємо тип дороги і геометрію
+                coordinates = wkt[len("LINESTRING ("):-1]                        #LINESTRING (24.01 49.82, 24.02 49.83, 24.03 49.84)
+                points = coordinates.split(", ")                                   
 
                 vertices = []
-
+                
+                #створюємо вершини
                 for point in points:
                     numbers = point.split(" ")
                     longitude = float(numbers[0])

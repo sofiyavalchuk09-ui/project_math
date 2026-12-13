@@ -7,14 +7,18 @@ def read_walk(filename):
         reader = csv.reader(file)
         header = next(reader)
 
+        #знаходимо потрібні індекси стовпців
         highway_index = header.index("highway")
         name_index = header.index("name")
         wkt_index = header.index("WKT")
+        
+        #навіть якщо  стовпця немає програма не ламається: else None
         foot_index = header.index("foot") if "foot" in header else None
         access_index = header.index("access") if "access" in header else None
 
         graph = {}
 
+        #дозволені для пішоходів дороги
         allowed_highways = {
             "footway",
             "pedestrian",
@@ -38,12 +42,15 @@ def read_walk(filename):
             wkt = row[wkt_index]
             street = row[name_index].strip() or "Без назви"
 
+            #якшо немає стопця використовуємо ""
             foot = row[foot_index].strip().lower() if foot_index is not None else ""
             access = row[access_index].strip().lower() if access_index is not None else ""
 
+            #пропускаємо дороги по яких не можна ходити
             if foot in {"no", "private"}:
                 continue
-
+                
+            #теж пропускаємо дороги шо не підходять
             if access in {"no", "private"} and foot not in {
                 "yes", "designated", "official", "permissive"
             }:

@@ -90,12 +90,14 @@ def main():
 
 
     # Завантажуємо граф залежно від режиму
-    if args.mode == "car":
-        graph = read_map(filename)
-    else:
-        graph = read_walk(filename)
-    if not graph:
-        print("Граф порожній: перевірте файл з картою")
+    try:
+        if args.mode == "car":
+            graph = read_map(filename)
+        else:
+            graph = read_walk(filename)
+    
+    except (ValueError, IndexError, StopIteration, KeyError) as error:
+        print("Помилка: неправильний формат вхідного файлу")
         return
 
     # Знаходимо найближчі вершини і шлях між ними

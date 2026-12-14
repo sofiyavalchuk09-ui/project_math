@@ -53,7 +53,7 @@ python -m pip install osmnx matplotlib pillow
 
 ### 1. Автомобільний маршрут
 
-```bash
+```
 python main.py --source "24.019136,49.808158" --destination "24.033636,49.826548" --mode car
 ```
 
